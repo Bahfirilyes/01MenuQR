@@ -1,0 +1,222 @@
+/* =========================================================
+ * Thèmes du menu public. Chaque thème : body.t-<clé>
+ * La couleur du restaurant (--brand) reste l'accent.
+ * « classique » = styles de base (menu.css).
+ * ========================================================= */
+
+/* ---------- Nuit : fond sombre, titres à empattements, grandes photos ---------- */
+body.t-nuit {
+    color-scheme: dark;
+    --bg: #111110;
+    --card: #1b1a18;
+    --ink: #f4efe6;
+    --muted: #a59d90;
+    --line: #2d2b27;
+    --soft: #2a2825;
+    --price: color-mix(in srgb, var(--brand) 55%, #fff);
+    --chip-on: var(--brand);
+    --cart: var(--brand);
+    --fb: 'DM Sans', system-ui, sans-serif;
+    --fh: 'Playfair Display', Georgia, serif;
+    --fh-ar: 'Amiri', serif;
+}
+body.t-nuit .hero::after { background: linear-gradient(180deg, rgba(0,0,0,.35), rgba(17,17,16,.95)); }
+body.t-nuit .ident h1 { font-size: 30px; font-weight: 700; }
+body.t-nuit main h2 { font-size: 26px; font-weight: 700; font-style: italic; display: flex; align-items: center; gap: 14px; margin-top: 30px; }
+body.t-nuit[dir='rtl'] main h2 { font-style: normal; }
+body.t-nuit main h2::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+body.t-nuit .item { padding: 18px 0; }
+body.t-nuit .item h3 { font-size: 18px; font-weight: 600; }
+body.t-nuit .pic, body.t-nuit .pic img { width: 120px; }
+body.t-nuit .pic img { height: 120px; border-radius: 6px; }
+body.t-nuit .add { border-color: var(--bg); }
+body.t-nuit .search, body.t-nuit .cats a { background: var(--card); color: var(--ink); }
+body.t-nuit .logo { border-color: var(--bg); }
+body.t-nuit .send { background: #1faa53; }
+
+/* ---------- Grille : cartes photo sur 2 colonnes, look appli ---------- */
+body.t-grille {
+    --bg: #f3f4f6;
+    --card: #fff;
+    --ink: #111827;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --soft: #eef0f3;
+    --r: 18px;
+    --chip-on: var(--brand);
+    --fb: 'Outfit', system-ui, sans-serif;
+    --fb-ar: 'Tajawal', system-ui, sans-serif;
+}
+body.t-grille main h2 { font-size: 22px; font-weight: 800; }
+body.t-grille .cat { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+body.t-grille .cat > h2 { grid-column: 1 / -1; margin-bottom: 0; }
+body.t-grille .cat > .empty { grid-column: 1 / -1; }
+body.t-grille .item { flex-direction: column; gap: 0; padding: 0; border: 0; border-radius: var(--r); background: var(--card); overflow: hidden; box-shadow: 0 1px 3px rgba(17,24,39,.06); }
+body.t-grille .item .txt { padding: 10px 12px 12px; order: 2; }
+body.t-grille .item h3 { font-size: 15px; }
+body.t-grille .item p { font-size: 13px; -webkit-line-clamp: 2; }
+body.t-grille .pic { order: 1; width: 100%; }
+body.t-grille .pic img { width: 100%; height: auto; aspect-ratio: 4/3; border-radius: 0; }
+body.t-grille .item { position: relative; }
+body.t-grille .item:not(:has(.pic img)) .pic { position: absolute; inset-inline-end: 10px; bottom: 10px; width: 38px; height: 38px; }
+body.t-grille .add { bottom: 8px; inset-inline-end: 8px; border: 0; width: 38px; height: 38px; }
+body.t-grille .item:not(:has(.pic img)) .add { bottom: 0; inset-inline-end: 0; }
+body.t-grille .item:not(:has(.pic img)) .txt { padding-inline-end: 56px; }
+body.t-grille .cats a { border: 0; }
+body.t-grille .search { border: 0; }
+body.t-grille .fcard { border: 0; }
+
+/* ---------- Ardoise : tableau de bistrot, écriture à la craie, prix en pointillés ---------- */
+body.t-ardoise {
+    color-scheme: dark;
+    --bg: #24302b;
+    --card: #2c3a34;
+    --ink: #f2efe4;
+    --muted: #b8b5a6;
+    --line: rgba(242,239,228,.18);
+    --soft: rgba(242,239,228,.1);
+    --price: #f2efe4;
+    --chip-on: #f2efe4;
+    --chip-on-ink: #24302b;
+    --cart: #f2efe4;
+    --cart-ink: #24302b;
+    --fb: 'Karla', system-ui, sans-serif;
+    --fh: 'Caveat', 'Comic Sans MS', cursive;
+    --fh-ar: 'Reem Kufi', 'Cairo', sans-serif;
+    background-image: radial-gradient(rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 4px 4px;
+}
+body.t-ardoise .tools, body.t-ardoise .tools::after { background-color: var(--bg); }
+body.t-ardoise .tools::after { background: linear-gradient(var(--bg), transparent); }
+body.t-ardoise .ident h1 { font-size: 38px; font-weight: 700; line-height: 1; }
+body.t-ardoise main h2 { font-size: 34px; font-weight: 700; text-align: center; margin: 30px 0 6px; }
+body.t-ardoise[dir='rtl'] main h2 { font-size: 26px; }
+body.t-ardoise .item { border-bottom: 1px dashed var(--line); }
+body.t-ardoise .item .txt { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 0; align-items: baseline; }
+body.t-ardoise .item h3 { font-family: var(--fb); font-size: 17px; font-weight: 700; display: flex; align-items: baseline; }
+body.t-ardoise .item h3::after { content: ''; flex: 1; min-width: 16px; margin: 0 8px; border-bottom: 2px dotted var(--muted); transform: translateY(-4px); }
+body.t-ardoise .meta { display: contents; }
+body.t-ardoise .price { grid-column: 2; grid-row: 1; font-size: 17px; }
+body.t-ardoise .item p { grid-column: 1 / -1; font-style: italic; }
+body.t-ardoise .out { grid-column: 1 / -1; justify-self: start; margin-top: 6px; }
+body.t-ardoise .pic img { display: none; }
+body.t-ardoise .pic { width: 40px; align-self: center; }
+body.t-ardoise .pic, body.t-ardoise .item:has(.pic img) .pic { height: 40px; }
+body.t-ardoise .add { position: static; width: 40px; height: 40px; border: 2px solid var(--ink); background: transparent; color: var(--ink); box-shadow: none; font-size: 22px; }
+body.t-ardoise .rail .fcard img { filter: saturate(.85); }
+body.t-ardoise .search, body.t-ardoise .cats a { background: transparent; border-color: var(--line); color: var(--ink); }
+body.t-ardoise .search input::placeholder { color: var(--muted); }
+body.t-ardoise .fcard { background: var(--card); border-color: var(--line); }
+body.t-ardoise .fcard .add { border-color: var(--ink); }
+body.t-ardoise .logo { border-color: var(--bg); }
+
+/* ---------- Élégant : gastronomique, centré, beaucoup d'air, sans photos ---------- */
+body.t-elegant {
+    --bg: #fdfcfa;
+    --card: #fff;
+    --ink: #1f1d1a;
+    --muted: #8b857c;
+    --line: #e9e4dc;
+    --soft: #f3efe8;
+    --price: var(--brand);
+    --chip-on: transparent;
+    --chip-on-ink: var(--ink);
+    --fb: 'Jost', system-ui, sans-serif;
+    --fh: 'Cormorant Garamond', Georgia, serif;
+    --fh-ar: 'Amiri', serif;
+    --fb-ar: 'Amiri', serif;
+}
+body.t-elegant .hero { height: 170px; }
+body.t-elegant .ident { flex-direction: column; align-items: center; text-align: center; margin-top: -46px; gap: 8px; }
+body.t-elegant .ident > div { padding: 0; }
+body.t-elegant .logo { border-radius: 50%; }
+body.t-elegant .ident h1 { font-size: 36px; font-weight: 600; letter-spacing: .01em; }
+body.t-elegant .tagline { font-style: italic; }
+body.t-elegant .table-chip { align-self: center; margin: 0; background: transparent; color: var(--brand); border: 1px solid var(--brand); }
+body.t-elegant .cats { justify-content: safe center; }
+body.t-elegant .cats a { background: none; border: 0; border-radius: 0; padding: 8px 6px; margin: 0 4px; color: var(--muted); font-weight: 500; letter-spacing: .04em; }
+body.t-elegant .cats a.on { color: var(--ink); border-bottom: 2px solid var(--brand); }
+body.t-elegant .search { border-radius: 0; border-width: 0 0 1px; background: transparent; }
+body.t-elegant main h2 { font-size: 30px; font-weight: 600; text-align: center; margin: 40px 0 10px; display: flex; align-items: center; gap: 16px; }
+body.t-elegant main h2::before, body.t-elegant main h2::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+body.t-elegant .item { flex-direction: column; align-items: center; text-align: center; gap: 6px; border: 0; padding: 14px 8px; }
+body.t-elegant .item .txt { align-items: center; }
+body.t-elegant .item h3 { font-size: 22px; font-weight: 600; }
+body.t-elegant .item p { font-style: italic; max-width: 36ch; }
+body.t-elegant .meta { justify-content: center; margin-top: 4px; }
+body.t-elegant .price { font-family: var(--fb); font-weight: 500; letter-spacing: .03em; }
+body.t-elegant .pic img { display: none; }
+body.t-elegant .pic, body.t-elegant .item:has(.pic img) .pic { width: auto; height: auto; align-self: center; }
+body.t-elegant .add { position: static; width: 34px; height: 34px; font-size: 20px; border: 1px solid var(--brand); background: transparent; color: var(--brand); box-shadow: none; }
+body.t-elegant .fcard { border: 0; border-radius: 0; background: transparent; text-align: center; }
+body.t-elegant .fcard img { border-radius: 2px; }
+body.t-elegant .fbody h3 { font-size: 19px; min-height: 0; }
+body.t-elegant .fcard .row { justify-content: center; gap: 12px; }
+body.t-elegant .rail { justify-content: safe center; }
+body.t-elegant .info { text-align: center; }
+body.t-elegant .info dl { grid-template-columns: 1fr; gap: 2px; }
+body.t-elegant .info dd { margin-bottom: 10px; }
+body.t-elegant .cartbar { border-radius: 0; }
+
+/* ---------- Pop : couleurs franches, contours épais, ombres décalées (snack, pizzeria) ---------- */
+body.t-pop {
+    --bg: color-mix(in srgb, var(--brand) 14%, #fffdf7);
+    --card: #fff;
+    --ink: #121212;
+    --muted: #4b4b4b;
+    --line: #121212;
+    --soft: #fff;
+    --r: 16px;
+    --chip-on: var(--brand);
+    --fb: 'Rubik', system-ui, sans-serif;
+    --fb-ar: 'Rubik', 'Cairo', sans-serif;
+}
+body.t-pop .hero { border-bottom: 3px solid var(--ink); }
+body.t-pop .logo { border: 3px solid var(--ink); border-radius: 18px; box-shadow: 4px 4px 0 var(--ink); }
+body.t-pop .ident h1 { font-size: 28px; font-weight: 900; text-transform: uppercase; letter-spacing: -.01em; }
+body.t-pop .table-chip { border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); }
+body.t-pop .search { border: 2.5px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+body.t-pop .cats a { border: 2px solid var(--ink); font-weight: 700; }
+body.t-pop .cats a.on { color: #fff; }
+body.t-pop main h2 { font-size: 26px; font-weight: 900; text-transform: uppercase; }
+body.t-pop .item { margin-bottom: 14px; padding: 12px; border: 2.5px solid var(--ink); border-radius: var(--r); background: var(--card); box-shadow: 4px 4px 0 var(--ink); }
+body.t-pop .cat .item:last-child { border-bottom: 2.5px solid var(--ink); }
+body.t-pop .item h3 { font-size: 17px; font-weight: 800; }
+body.t-pop .price { display: inline-block; padding: 2px 10px; border-radius: 99px; background: var(--brand); color: #fff; }
+body.t-pop .pic img { border: 2px solid var(--ink); }
+body.t-pop .add { border: 2.5px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); }
+body.t-pop .fcard { border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); margin-bottom: 4px; }
+body.t-pop .cartbar { border: 2.5px solid var(--ink); background: var(--brand); box-shadow: 4px 4px 0 var(--ink); }
+body.t-pop .cartbar .count { background: var(--ink); }
+body.t-pop .out { border: 1.5px solid var(--ink); }
+
+/* ---------- Zen : minimal, clair, photos rondes (café, salon de thé, healthy) ---------- */
+body.t-zen {
+    --bg: #ffffff;
+    --card: #f7f7f5;
+    --ink: #2b2b2b;
+    --muted: #8a8a85;
+    --line: #efefec;
+    --soft: #f1f1ee;
+    --price: var(--brand);
+    --chip-on: color-mix(in srgb, var(--brand) 14%, #fff);
+    --chip-on-ink: var(--brand);
+    --fb: 'Nunito', system-ui, sans-serif;
+    --fb-ar: 'Tajawal', system-ui, sans-serif;
+}
+body.t-zen .hero { height: 150px; margin: 12px 12px 0; border-radius: 24px; }
+body.t-zen .ident { margin-top: -30px; }
+body.t-zen .logo { border-radius: 50%; }
+body.t-zen .ident h1 { font-weight: 800; }
+body.t-zen .cats a { border: 0; background: var(--card); font-weight: 700; }
+body.t-zen .search { border: 0; background: var(--card); border-radius: 99px; }
+body.t-zen main h2 { font-size: 18px; font-weight: 800; color: var(--brand); }
+body.t-zen .item { align-items: center; border: 0; padding: 10px 0; }
+body.t-zen .pic, body.t-zen .pic img { width: 76px; }
+body.t-zen .pic img { height: 76px; border-radius: 50%; }
+body.t-zen .item:has(.pic img) { flex-direction: row-reverse; }
+body.t-zen .add { width: 34px; height: 34px; font-size: 20px; bottom: -4px; inset-inline-end: auto; inset-inline-start: -4px; box-shadow: none; }
+body.t-zen .item:not(:has(.pic img)) .add { inset-inline-start: auto; inset-inline-end: 0; }
+body.t-zen .fcard { border: 0; background: var(--card); border-radius: 20px; }
+body.t-zen .cartbar { border-radius: 99px; background: var(--brand); }
+body.t-zen .cartbar .count { background: rgba(255,255,255,.25); }
