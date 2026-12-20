@@ -24,6 +24,7 @@ class AccountController extends Controller
     {
         return [
             'product' => ['key' => 'menuqr', 'name' => 'MenuQR', 'account' => 'restaurant', 'accounts' => 'restaurants'],
+            'delete_warning' => 'Le restaurant, son menu, ses photos et ses commandes seront effacés. Les QR codes imprimés ne fonctionneront plus.',
             'plans' => collect(config('menuqr.plans'))->map(fn ($p) => ['name' => $p['name'], 'tagline' => $p['tagline'] ?? ''])->all(),
             'trial_days' => (int) config('menuqr.trial_days'),
             'trial_plan' => config('menuqr.trial_plan'),
@@ -141,11 +142,25 @@ class AccountController extends Controller
     }
 
     /** Lien de connexion à usage unique (2 minutes) vers l'espace du restaurateur. */
-    public function impersonate(Restaurant $shop)
+    /** Un seul compte (espace client 01Solutions : cartes « Mes produits »). */
+    public function show(Restaurant $shop)
+    {
+        return ['account' => $this->present($shop)];
+    }
+
+    /**
+     * Lien de connexion signé (2 min, usage unique) au tableau de bord du client.
+     * portal=1 : ouvert par le client lui-même depuis son espace 01Solutions (pas de bandeau « mode administrateur »).
+     */
+    public function impersonate(Request $request, Restaurant $shop)
     {
         abort_unless($shop->owner, 404);
+        $params = ['user' => $shop->owner->id, 'n' => Str::random(24)];
+        if ($request->boolean('portal')) {
+            $params['portal'] = 1;
+        }
 
-        return ['url' => URL::temporarySignedRoute('sso', now()->addMinutes(2), ['user' => $shop->owner->id, 'n' => Str::random(24)])];
+        return ['url' => URL::temporarySignedRoute('sso', now()->addMinutes(2), $params)];
     }
 
     public function destroy(Request $request, Restaurant $shop)
